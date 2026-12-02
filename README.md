@@ -52,8 +52,6 @@ chmod +x setup-pnetlab.sh createvm-pnetlab.sh backup-pnetlab.sh
 ./backup-pnetlab.sh 7000
 ```
 
----
-
 ## 1. Setup PNETLab — `setup-pnetlab.sh`
 
 Downloads the PNETLab OVA and extracts it to the Proxmox template directory.
@@ -91,7 +89,7 @@ wget -c -O PNET_4.2.10.ova "https://repository.anggardawijaya.web.id/public/Lab-
 
 > The default URL in this script points to a local / internal server. Replace it with your own OVA URL if needed.
 
----
+ 
 
 ## 2. Create PNETLab VM — `createvm-pnetlab.sh`
 
@@ -122,7 +120,7 @@ Check Your IP Dashboard via VM Console
 ### Default VM Spec
 
 | Setting | Value |
-| --- | --- |
+|   |   |
 | VMID | `7000` (auto-increment if taken) |
 | Name | `vm-PNETLab` |
 | Memory | `8192` MB (8 GB) |
@@ -134,7 +132,7 @@ Check Your IP Dashboard via VM Console
 ### Default Network
 
 | Interface | Model | Bridge | VLAN Tag | Purpose |
-| --- | --- | --- | --- | --- |
+|   |   |   |   |   |
 | `net0` | `virtio` | `vmbr0` | `2374` | Management / Dashboard (DHCP) |
 | `net1` | `virtio` | `vmbr0` | `2374` | External / Cloud 1 in PNETLab |
 | `net2` | `virtio` | `vmbr0` | `13` | External / Cloud 2 in PNETLab |
@@ -165,7 +163,7 @@ qm set "$VMID" --net2 virtio,bridge=vmbr0,firewall=1,tag=13
 
 > Change `bridge`, `tag`, `memory`, and `cores` to match your Proxmox network and host resources. Do not reuse `net0` for Cloud interfaces — PNETLab expects separate interfaces for management and Cloud.
 
----
+ 
 
 ## 3. Backup PNETLab VM — `backup-pnetlab.sh`
 
@@ -178,7 +176,7 @@ Backs up the PNETLab VM with `vzdump` using `stop` mode and `zstd` compression.
 ```
 
 | Argument | Default | Description |
-| --- | --- | --- |
+|   |   |   |
 | `VMID` | `0000` | VMID to back up |
 | `STORAGE` | `local` | Proxmox storage for backup (`local`, `local-lvm`, etc.) |
 
@@ -209,7 +207,7 @@ vzdump <VMID> \
 ### Backup Details
 
 | Setting | Value |
-| --- | --- |
+|   |   |
 | Mode | `stop` (VM is stopped during backup for consistency) |
 | Compression | `zstd` |
 | Output | `/var/lib/vz/dump/vzdump-qemu-<VMID>-*.vma.zst` |
@@ -246,17 +244,17 @@ MODE="stop"             # stop / snapshot / suspend
 ```
 
 | Mode | Behavior |
-| --- | --- |
+|   |   |
 | `stop` | Stops VM, backs up, starts VM again. Most consistent. |
 | `snapshot` | Live backup, no downtime (requires qcow2 / supported storage). |
 | `suspend` | Suspends VM during backup. |
 
----
+ 
 
 ## Troubleshooting
 
 | Problem | Fix |
-| --- | --- |
+|   |   |
 | `VMID XXXX VM-ID Registered` | The script auto-increments. Let it pick the next free VMID, or change `WANTED_VMID`. |
 | `couldn't determine archive info` on restore | The `.vma.zst` file is incomplete or corrupted. Re-run the backup and check disk space on the storage. |
 | `qm locked (create)` | A previous `qm` task is still running. Wait for it to finish or check `qm status <VMID>` / Proxmox Tasks log. |
@@ -365,7 +363,7 @@ Check in **Zero Trust -> Tunnels** that the tunnel status is **Healthy**.
 - **SSH (Optional):** If you also want SSH via the tunnel, add a second ingress entry, for example `ssh.example.com` -> `ssh://localhost:22`, and connect with `cloudflared access ssh`.
 - **If the dashboard is blank / API fails via domain** even though the tunnel is Healthy, apply the fix in the next section: **Troubleshoot Integration Domain to PNETLAB**.
 
----
+ 
 
 ## Troubleshoot Integration Domain to PNETLAB
 
@@ -427,7 +425,7 @@ Or from the Proxmox UI: select the VM -> **Reboot**.
 
 > If you use Cloudflare Tunnel, also confirm the tunnel points to the current DHCP IP of the PNETLab VM (or to `http://<VM-IP>`).
 
----
+ 
 
 ## Update Repository PNETLAB
 
@@ -480,7 +478,7 @@ Wait until the upgrade finishes, then reboot if the kernel or core packages were
 reboot
 ```
 
----
+ 
 
 ## Install iShare2
 
