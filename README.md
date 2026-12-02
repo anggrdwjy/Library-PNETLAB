@@ -1,4 +1,4 @@
-# PNETLab on Proxmox VE
+## PNETLab on Proxmox VE
 
 Automated setup for running **PNETLab 4.2.10** on **Proxmox VE** — from downloading the OVA, to creating the VM, to backing it up.
 
@@ -258,6 +258,21 @@ MODE="stop"             # stop / snapshot / suspend
 - The VM name `vm-PNETLab` is set by `createvm-pnetlab.sh`. Change it if you run multiple PNETLab VMs.
 - Network VLANs (`2374` and `13`) are examples from the author's lab. Adjust them to your environment before creating the VM.
 
+## Support
+
+- [:octocat: Follow me on GitHub](https://github.com/anggrdwjy)
+- [🔔 Subscribe me on Youtube](https://www.youtube.com/@anggarda.wijaya)
+
+## Bug Report
+
+Please open an issue on GitHub with as much information as possible if you found a bug.
+
+- Your Virtual Private Server, MikroTik, Proxmox and Fail2ban Version
+- All the logs and message outputted
+- etc
+
 ## License
 
-MIT — free to use and modify for your own lab.
+This project is licensed under the **MIT License** — it is free to use, modify, and distribute, including for commercial purposes, as long as you include the copyright notice and this license.
+
+See the full file at [`LICENSE`](LICENSE).
