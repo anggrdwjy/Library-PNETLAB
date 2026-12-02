@@ -120,7 +120,7 @@ Check Your IP Dashboard via VM Console
 ### Default VM Spec
 
 | Setting | Value |
-|   |   |
+|  ---- | ----  |
 | VMID | `7000` (auto-increment if taken) |
 | Name | `vm-PNETLab` |
 | Memory | `8192` MB (8 GB) |
@@ -132,7 +132,7 @@ Check Your IP Dashboard via VM Console
 ### Default Network
 
 | Interface | Model | Bridge | VLAN Tag | Purpose |
-|   |   |   |   |   |
+| ---  | ---  | ---  | ---  | ---  |
 | `net0` | `virtio` | `vmbr0` | `2374` | Management / Dashboard (DHCP) |
 | `net1` | `virtio` | `vmbr0` | `2374` | External / Cloud 1 in PNETLab |
 | `net2` | `virtio` | `vmbr0` | `13` | External / Cloud 2 in PNETLab |
@@ -176,7 +176,7 @@ Backs up the PNETLab VM with `vzdump` using `stop` mode and `zstd` compression.
 ```
 
 | Argument | Default | Description |
-|   |   |   |
+|  --- | ----  | ----  |
 | `VMID` | `0000` | VMID to back up |
 | `STORAGE` | `local` | Proxmox storage for backup (`local`, `local-lvm`, etc.) |
 
@@ -207,7 +207,7 @@ vzdump <VMID> \
 ### Backup Details
 
 | Setting | Value |
-|   |   |
+|  ---- | ----  |
 | Mode | `stop` (VM is stopped during backup for consistency) |
 | Compression | `zstd` |
 | Output | `/var/lib/vz/dump/vzdump-qemu-<VMID>-*.vma.zst` |
@@ -244,7 +244,7 @@ MODE="stop"             # stop / snapshot / suspend
 ```
 
 | Mode | Behavior |
-|   |   |
+| ----  | ----  |
 | `stop` | Stops VM, backs up, starts VM again. Most consistent. |
 | `snapshot` | Live backup, no downtime (requires qcow2 / supported storage). |
 | `suspend` | Suspends VM during backup. |
@@ -362,7 +362,6 @@ Check in **Zero Trust -> Tunnels** that the tunnel status is **Healthy**.
 - **DHCP:** No need to update the tunnel when the VM IP changes, as long as `cloudflared` runs inside the VM and points to `localhost`.
 - **SSH (Optional):** If you also want SSH via the tunnel, add a second ingress entry, for example `ssh.example.com` -> `ssh://localhost:22`, and connect with `cloudflared access ssh`.
 - **If the dashboard is blank / API fails via domain** even though the tunnel is Healthy, apply the fix in the next section: **Troubleshoot Integration Domain to PNETLAB**.
-
  
 
 ## Troubleshoot Integration Domain to PNETLAB
@@ -477,8 +476,6 @@ Wait until the upgrade finishes, then reboot if the kernel or core packages were
 ```bash
 reboot
 ```
-
- 
 
 ## Install iShare2
 
