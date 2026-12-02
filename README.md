@@ -254,7 +254,7 @@ MODE="stop"             # stop / snapshot / suspend
 ## Troubleshooting
 
 | Problem | Fix |
-|   |   |
+| ----  | ----  |
 | `VMID XXXX VM-ID Registered` | The script auto-increments. Let it pick the next free VMID, or change `WANTED_VMID`. |
 | `couldn't determine archive info` on restore | The `.vma.zst` file is incomplete or corrupted. Re-run the backup and check disk space on the storage. |
 | `qm locked (create)` | A previous `qm` task is still running. Wait for it to finish or check `qm status <VMID>` / Proxmox Tasks log. |
