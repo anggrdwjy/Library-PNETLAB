@@ -11,6 +11,17 @@ Automated setup for running **PNETLab 4.2.10** on **Proxmox VE** — from downlo
 
 > VM uses **DHCP** for management. Check the dashboard IP via the VM console after boot.
 
+
+## Table of Contents
+
+- [Quick Start](#quick-start)
+- [Troubleshooting](#troubleshooting)
+- [Integrate Domain Using Cloudflare Tunnel to PNETLAB](#integrate-domain-using-cloudflare-tunnel-to-pnetlab)
+- [Troubleshoot Integration Domain to PNETLAB](#troubleshoot-integration-domain-to-pnetlab)
+- [Update Repository PNETLAB](#update-repository-pnetlab)
+- [Install iShare2](#install-ishare2)
+
+  
 ## Workflow
 
 ```
