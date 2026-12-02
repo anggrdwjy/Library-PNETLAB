@@ -86,7 +86,7 @@ ls -lh /var/lib/vz/template/iso/pnetlab/
 Edit the download URL inside `setup-pnetlab.sh` if your OVA is hosted elsewhere:
 
 ```bash
-wget -c -O PNET_4.2.10.ova "http://10.13.3.54/public/Lab-Setup/PNET%20Lab/PNET_4.2.10.ova"
+wget -c -O PNET_4.2.10.ova "https://repository.anggardawijaya.web.id/public/Lab-Setup/PNET%20Lab/PNET_4.2.10.ova"
 ```
 
 > The default URL in this script points to a local / internal server. Replace it with your own OVA URL if needed.
