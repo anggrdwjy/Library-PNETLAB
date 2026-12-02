@@ -1,5 +1,14 @@
 ## PNETLab on Proxmox VE
 
+<p>
+<img src="https://img.shields.io/badge/PNETLab-4.2.10-2E86C1?style=for-the-badge" alt="PNETLab 4.2.10" />
+<img src="https://img.shields.io/badge/Proxmox_VE-9.x-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox VE 9.x" />
+<img src="https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white" alt="Shell Bash" />
+<img src="https://img.shields.io/badge/Network-DHCP-8E44AD?style=for-the-badge" alt="Network DHCP" />
+<img src="https://img.shields.io/badge/Backup-vzdump_%2B_zstd-F39C12?style=for-the-badge" alt="Backup vzdump + zstd" />
+<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT" />
+</p>
+
 Automated setup for running **PNETLab 4.2.10** on **Proxmox VE** — from downloading the OVA, to creating the VM, to backing it up.
 
 > VM uses **DHCP** for management. Check the dashboard IP via the VM console after boot.
